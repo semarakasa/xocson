@@ -18,6 +18,7 @@ import {
   BUILDING_DEFS,
   formatCompactNumber,
   getBuildingCost,
+  getBuildingTextForEra,
   RESOURCE_DEFS,
 } from '../game/rules';
 import { BuildingType, ProvinceInfo, ResourceType, TaxPolicy } from '../game/types';
@@ -459,7 +460,7 @@ export const ProvinceCard: React.FC<ProvinceCardProps> = ({
                       ? 'Slot provinsi penuh (+Eko untuk membuka slot baru)'
                       : playerGold < cost
                         ? `Kas tidak cukup (butuh ${formatCompactNumber(cost)})`
-                        : `${def.name}: ${def.desc}`;
+                        : `${def.name}: ${getBuildingTextForEra(type, currentEra).desc}`;
                   return (
                     <button
                       key={type}

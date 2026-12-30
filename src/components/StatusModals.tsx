@@ -74,12 +74,12 @@ export const StatusModals: React.FC<StatusModalsProps> = React.memo(({
 
   if (phase === 'paused') {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#091423]/75">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-[#091423]/75">
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Permainan Dijeda"
-          className="w-full max-w-md rounded-xl bg-[#0d192c] border border-slate-600/55 shadow-2xl p-5 sm:p-6 text-center"
+          className="w-full max-w-md max-h-[88dvh] overflow-y-auto touch-pan-y overscroll-contain rounded-xl bg-[#0d192c] border border-slate-600/55 shadow-2xl p-4 sm:p-6 text-center"
         >
           <h2 className="font-display text-3xl font-bold tracking-wide text-white uppercase">
             Permainan Dijeda
@@ -113,7 +113,7 @@ export const StatusModals: React.FC<StatusModalsProps> = React.memo(({
                     type="button"
                     data-testid={`save-slot-${slotInfo.slot}`}
                     onClick={() => onSaveSlot(slotInfo.slot)}
-                    className="px-2 py-1 rounded bg-sky-700 hover:bg-sky-600 text-[10px] font-bold text-white flex items-center gap-1 cursor-pointer"
+                    className="min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded bg-sky-700 hover:bg-sky-600 text-[10px] font-bold text-white flex items-center gap-1 cursor-pointer"
                   >
                     <Save className="w-3 h-3" />
                     Simpan
@@ -123,7 +123,7 @@ export const StatusModals: React.FC<StatusModalsProps> = React.memo(({
                     data-testid={`load-slot-${slotInfo.slot}`}
                     disabled={!slotInfo.occupied}
                     onClick={() => onLoadSlot(slotInfo.slot)}
-                    className="px-2 py-1 rounded bg-emerald-700 hover:bg-emerald-600 disabled:bg-slate-800 disabled:text-slate-500 text-[10px] font-bold text-white flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+                    className="min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded bg-emerald-700 hover:bg-emerald-600 disabled:bg-slate-800 disabled:text-slate-500 text-[10px] font-bold text-white flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
                   >
                     <FolderOpen className="w-3 h-3" />
                     Muat
@@ -136,7 +136,7 @@ export const StatusModals: React.FC<StatusModalsProps> = React.memo(({
                 type="button"
                 data-testid="export-save-json"
                 onClick={handleExport}
-                className="flex-1 py-1.5 px-2 rounded bg-[#142742] hover:bg-[#1d395e] border border-sky-500/40 text-[10.5px] font-bold text-sky-200 flex items-center justify-center gap-1 cursor-pointer"
+                className="min-h-[36px] sm:min-h-0 flex-1 py-1.5 px-2 rounded bg-[#142742] hover:bg-[#1d395e] border border-sky-500/40 text-[10.5px] font-bold text-sky-200 flex items-center justify-center gap-1 cursor-pointer"
               >
                 <Download className="w-3 h-3" />
                 Ekspor .json
@@ -145,7 +145,7 @@ export const StatusModals: React.FC<StatusModalsProps> = React.memo(({
                 type="button"
                 data-testid="import-save-json"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex-1 py-1.5 px-2 rounded bg-[#142742] hover:bg-[#1d395e] border border-emerald-500/40 text-[10.5px] font-bold text-emerald-200 flex items-center justify-center gap-1 cursor-pointer"
+                className="min-h-[36px] sm:min-h-0 flex-1 py-1.5 px-2 rounded bg-[#142742] hover:bg-[#1d395e] border border-emerald-500/40 text-[10.5px] font-bold text-emerald-200 flex items-center justify-center gap-1 cursor-pointer"
               >
                 <Upload className="w-3 h-3" />
                 Impor .json
@@ -202,12 +202,12 @@ export const StatusModals: React.FC<StatusModalsProps> = React.memo(({
   const isVictory = phase === 'victory';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#091423]/80">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-[#091423]/80">
       <div
         role="dialog"
         aria-modal="true"
         aria-label={isVictory ? 'Kemenangan Mutlak' : 'Kekalahan'}
-        className="w-full max-w-md rounded-xl bg-[#0d192c] border border-slate-600/55 shadow-2xl p-6 text-center"
+        className="w-full max-w-md max-h-[88dvh] overflow-y-auto touch-pan-y overscroll-contain rounded-xl bg-[#0d192c] border border-slate-600/55 shadow-2xl p-4 sm:p-6 text-center"
       >
         {snapshot.player && (
           <div className="flex justify-center mb-2">

@@ -37,7 +37,7 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ open, onClose })
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 pointer-events-auto bg-[#050c17]/82 flex items-center justify-center p-3 sm:p-5"
+      className="fixed inset-0 z-50 pointer-events-auto bg-[#050c17]/82 flex items-center justify-center p-2 sm:p-5"
       onClick={onClose}
     >
       <div
@@ -46,16 +46,16 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ open, onClose })
         data-testid="how-to-play-modal"
         aria-label="Cara Main XOCSON"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[86dvh] rounded-xl bg-[#0d192c] border border-sky-400/50 shadow-2xl flex flex-col overflow-hidden"
+        className="w-full max-w-2xl max-h-[88dvh] rounded-xl bg-[#0d192c] border border-sky-400/50 shadow-2xl flex flex-col overflow-hidden"
       >
-        <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-slate-700/70">
+        <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-slate-700/70">
           <div className="flex items-center gap-2 min-w-0">
             <BookOpen className="w-5 h-5 text-sky-400 shrink-0" />
-            <div>
-              <h2 className="font-display text-lg sm:text-xl font-bold text-white tracking-wide uppercase">
+            <div className="min-w-0">
+              <h2 className="font-display text-base sm:text-xl font-bold text-white tracking-wide uppercase">
                 Cara Main XOCSON
               </h2>
-              <p className="text-[10.5px] text-slate-400">
+              <p className="text-[10.5px] text-slate-400 leading-snug">
                 Panduan singkat 4 langkah untuk memimpin negara dari tahun 1444 hingga menang
               </p>
             </div>
@@ -64,13 +64,13 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ open, onClose })
             type="button"
             aria-label="Tutup panduan cara main"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center cursor-pointer shrink-0"
+            className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-3.5 sm:p-4 overflow-y-auto space-y-2.5">
+        <div className="p-3 sm:p-4 overflow-y-auto touch-pan-y overscroll-contain space-y-2.5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {GUIDE_STEPS.map((item) => (
               <div
@@ -119,7 +119,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ open, onClose }) => {
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 pointer-events-auto bg-[#050c17]/82 flex items-center justify-center p-3 sm:p-5"
+      className="fixed inset-0 z-50 pointer-events-auto bg-[#050c17]/82 flex items-center justify-center p-2 sm:p-5"
       onClick={onClose}
     >
       <div
@@ -128,13 +128,13 @@ export const AboutModal: React.FC<AboutModalProps> = ({ open, onClose }) => {
         data-testid="about-credits-modal"
         aria-label="Tentang dan Kredit XOCSON"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg max-h-[86dvh] rounded-xl bg-[#0d192c] border border-emerald-400/50 shadow-2xl flex flex-col overflow-hidden"
+        className="w-full max-w-lg max-h-[88dvh] rounded-xl bg-[#0d192c] border border-emerald-400/50 shadow-2xl flex flex-col overflow-hidden"
       >
-        <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-slate-700/70">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-slate-700/70">
+          <div className="flex items-center gap-2 min-w-0">
             <Info className="w-5 h-5 text-emerald-400 shrink-0" />
-            <div>
-              <h2 className="font-display text-lg sm:text-xl font-bold text-white tracking-wide uppercase">
+            <div className="min-w-0">
+              <h2 className="font-display text-base sm:text-xl font-bold text-white tracking-wide uppercase">
                 Tentang &amp; Kredit
               </h2>
               <p className="text-[10.5px] text-emerald-300 font-mono-num">
@@ -146,13 +146,13 @@ export const AboutModal: React.FC<AboutModalProps> = ({ open, onClose }) => {
             type="button"
             aria-label="Tutup tentang dan kredit"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center cursor-pointer shrink-0"
+            className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-4 overflow-y-auto space-y-3 text-xs text-slate-200">
+        <div className="p-3 sm:p-4 overflow-y-auto touch-pan-y overscroll-contain space-y-3 text-xs text-slate-200">
           <div className="rounded-lg bg-[#091527] border border-slate-700/75 p-3 space-y-1">
             <div className="flex items-center justify-between">
               <span className="font-bold text-white">XOCSON v1.0</span>

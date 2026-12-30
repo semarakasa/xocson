@@ -1460,8 +1460,8 @@ export const BUILDING_DEFS: Record<BuildingType, BuildingDef> = {
     baseCost: 185_000,
     costMultiplier: 1.42,
     upkeepPerSec: 440,
-    desc: '+230 Pasukan/d, -7.5% biaya serbu & buka Helikopter',
-    purposeSummary: 'Melatih perwira elit (+230 Pasukan/d), mengurangi korban saat menyerang (-7.5% biaya tile), dan membuka Helikopter.',
+    desc: '+230 Pasukan/d, -7.5% biaya serbu & bonus perwira elit',
+    purposeSummary: 'Melatih perwira elit (+230 Pasukan/d), mengurangi korban saat menyerang (-7.5% biaya tile), dan meningkatkan disiplin pasukan.',
     biomeNote: 'Semua daratan kecuali Pegunungan',
   },
   bank: {
@@ -1486,8 +1486,8 @@ export const BUILDING_DEFS: Record<BuildingType, BuildingDef> = {
     baseCost: 140_000,
     costMultiplier: 1.38,
     upkeepPerSec: 360,
-    desc: '+15K Populasi, +350 Pasukan/d & kirim unit Tank',
-    purposeSummary: 'Meningkatkan kapasitas prajurit (+15K), mempercepat mobilisasi (+350/d), dan ikut mengerahkan Tank saat menyerang.',
+    desc: '+15K Populasi, +350 Pasukan/d & kirim infantri/kavaleri',
+    purposeSummary: 'Meningkatkan kapasitas prajurit (+15K), mempercepat mobilisasi (+350/d), dan ikut mengerahkan pasukan infantri/kavaleri saat menyerang.',
     biomeNote: 'Semua daratan kecuali Pegunungan',
   },
   university: {
@@ -2054,7 +2054,7 @@ export const DOCTRINE_DEFS: Record<MilitaryDoctrine, DoctrineDef> = {
     id: 'blitzkrieg',
     name: 'Serbuan Kilat',
     shortName: 'Kilat',
-    desc: '+18% daya terobos, +35% Kavaleri/Lapis Baja & gerak cepat (-10% pertahanan)',
+    desc: '+18% daya terobos, +35% Kavaleri & gerak cepat (-10% pertahanan)',
     attackMult: 1.18,
     defenseMult: 0.9,
     tankMult: 1.35,
@@ -2126,6 +2126,56 @@ export const UNIT_MODE_DEFS: Record<AttackUnitMode, UnitModeDef> = {
     goldCost: 55_000,
   },
 };
+
+export function getDoctrineDescForEra(
+  doctrine: MilitaryDoctrine,
+  eraId: string = 'medieval'
+): string {
+  const isModern = eraId === 'modern' || eraId === 'information';
+  if (doctrine === 'blitzkrieg') {
+    return isModern
+      ? '+18% daya terobos, +35% Tank/Lapis Baja & gerak cepat (-10% pertahanan)'
+      : '+18% daya terobos, +35% Kavaleri & gerak cepat (-10% pertahanan)';
+  }
+  return DOCTRINE_DEFS[doctrine]?.desc ?? '';
+}
+
+export function getBuildingTextForEra(
+  type: BuildingType,
+  eraId: string = 'medieval'
+): { desc: string; purposeSummary: string } {
+  const isModern = eraId === 'modern' || eraId === 'information';
+  if (type === 'barracks') {
+    if (isModern) {
+      return {
+        desc: '+15K Populasi, +350 Pasukan/d & kirim unit Tank',
+        purposeSummary:
+          'Meningkatkan kapasitas prajurit (+15K), mempercepat mobilisasi (+350/d), dan ikut mengerahkan Tank saat menyerang.',
+      };
+    }
+    return {
+      desc: '+15K Populasi, +350 Pasukan/d & kirim infantri/kavaleri',
+      purposeSummary:
+        'Meningkatkan kapasitas prajurit (+15K), mempercepat mobilisasi (+350/d), dan ikut mengerahkan pasukan infantri/kavaleri saat menyerang.',
+    };
+  }
+  if (type === 'academy') {
+    if (isModern) {
+      return {
+        desc: '+230 Pasukan/d, -7.5% biaya serbu & buka Helikopter',
+        purposeSummary:
+          'Melatih perwira elit (+230 Pasukan/d), mengurangi korban saat menyerang (-7.5% biaya tile), dan membuka Helikopter.',
+      };
+    }
+    return {
+      desc: '+230 Pasukan/d, -7.5% biaya serbu & bonus perwira elit',
+      purposeSummary:
+        'Melatih perwira elit (+230 Pasukan/d), mengurangi korban saat menyerang (-7.5% biaya tile), dan meningkatkan disiplin pasukan.',
+    };
+  }
+  const def = BUILDING_DEFS[type];
+  return { desc: def.desc, purposeSummary: def.purposeSummary };
+}
 
 export function getTechBranchLabelForEra(
   branch: 'ekonomi' | 'militer' | 'pertahanan' | 'geopolitik',

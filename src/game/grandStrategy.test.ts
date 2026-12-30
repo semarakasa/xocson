@@ -252,7 +252,12 @@ describe('grandStrategy pure simulation modules', () => {
   });
 
   it('keeps T0/12 nations in Medieval 1444, prevents modern tooltip leaks, and includes neutral SDA swatches', async () => {
-    const { getTechBranchLabelForEra, getUnitModeLabelForEra } = await import('./rules');
+    const {
+      getBuildingTextForEra,
+      getDoctrineDescForEra,
+      getTechBranchLabelForEra,
+      getUnitModeLabelForEra,
+    } = await import('./rules');
     const bigBot1444 = computeHistoricalEra({
       year: 1444,
       simTime: 25,
@@ -273,6 +278,24 @@ describe('grandStrategy pure simulation modules', () => {
     const archerMed = getUnitModeLabelForEra('helicopter', 'medieval');
     assert.ok(archerMed.desc.toLowerCase().includes('panah'));
     assert.ok(!archerMed.desc.toLowerCase().includes('terbang'));
+
+    const blitzMed = getDoctrineDescForEra('blitzkrieg', 'medieval').toLowerCase();
+    assert.ok(blitzMed.includes('kavaleri'));
+    assert.ok(!blitzMed.includes('lapis baja'));
+    assert.ok(!blitzMed.includes('tank'));
+    assert.ok(getDoctrineDescForEra('blitzkrieg', 'modern').toLowerCase().includes('lapis baja'));
+
+    const barracksMed = getBuildingTextForEra('barracks', 'medieval');
+    assert.ok(!barracksMed.desc.toLowerCase().includes('tank'));
+    assert.ok(!barracksMed.purposeSummary.toLowerCase().includes('tank'));
+    assert.ok(barracksMed.purposeSummary.toLowerCase().includes('infantri'));
+    assert.ok(getBuildingTextForEra('barracks', 'modern').purposeSummary.toLowerCase().includes('tank'));
+
+    const academyMed = getBuildingTextForEra('academy', 'medieval');
+    assert.ok(!academyMed.desc.toLowerCase().includes('helikopter'));
+    assert.ok(!academyMed.purposeSummary.toLowerCase().includes('helikopter'));
+    assert.ok(academyMed.purposeSummary.toLowerCase().includes('perwira'));
+    assert.ok(getBuildingTextForEra('academy', 'modern').purposeSummary.toLowerCase().includes('helikopter'));
 
     assert.ok(!getTechBranchLabelForEra('pertahanan', 'medieval').toLowerCase().includes('udara'));
     assert.ok(!getTechBranchLabelForEra('geopolitik', 'medieval').toLowerCase().includes('nuklir'));

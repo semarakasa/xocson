@@ -77,6 +77,8 @@ import {
   ERA_DEFS,
   formatCompactNumber,
   getBuildingCost,
+  getBuildingTextForEra,
+  getDoctrineDescForEra,
   getTechBranchLabelForEra,
   getUnitModeLabelForEra,
   NUKE_DEFS,
@@ -603,11 +605,11 @@ export const GameHUD: React.FC<GameHUDProps> = ({
 
   return (
     <div className="fixed inset-0 z-20 pointer-events-none p-0.5 sm:p-1 flex flex-col justify-between gap-0.5">
-      {/* AGE OF HISTORY 3 — ULTRA-SLIM UNIFIED TOP BAR (Desktop & Mobile) */}
+      {/* ULTRA-SLIM UNIFIED TOP BAR (Desktop & Mobile) */}
       <div className="flex flex-col gap-0.5">
         <header
           aria-label="Status Negara"
-          className="pointer-events-auto w-full rounded bg-[#0a121f]/90 border border-amber-500/30 shadow-md px-1 py-0.5 sm:px-2 sm:py-0.5 flex items-center justify-between gap-1 sm:gap-1.5 min-h-[26px] sm:min-h-[28px]"
+          className="pointer-events-auto w-full rounded bg-[#0a121f]/90 border border-amber-500/30 shadow-md px-1 py-0.5 sm:px-2 sm:py-0.5 flex items-center justify-between gap-1 sm:gap-1.5 min-h-[32px] sm:min-h-[28px]"
         >
           {/* Left: Flag + Identity + Key Resources */}
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1 overflow-x-auto no-scrollbar">
@@ -761,7 +763,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
           </div>
 
           {/* Right: Speed / Pause / Mobile Menu Trigger (always visible) */}
-          <div className="flex items-center gap-0.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-0.5 shrink-0">
             <button
               type="button"
               onClick={(e) => {
@@ -770,7 +772,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
               }}
               aria-label={`Kecepatan ${speedLabel}`}
               title="Ubah Kecepatan (0.25x / 0.5x / 1x / 2x)"
-              className={`h-[20px] sm:h-[21px] px-1 sm:px-1.5 rounded border text-[8.5px] sm:text-[9px] font-mono-num font-bold flex items-center gap-0.5 cursor-pointer transition-colors ${
+              className={`h-[28px] sm:h-[21px] px-1.5 sm:px-1.5 rounded border text-[9.5px] sm:text-[9px] font-mono-num font-bold flex items-center gap-0.5 cursor-pointer transition-colors ${
                 speedMultiplier === 2
                   ? 'bg-amber-500 text-slate-950 border-amber-300'
                   : speedMultiplier < 1
@@ -778,7 +780,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                     : 'bg-[#122033] border-slate-600/50 text-slate-100 hover:bg-[#1a2e4a]'
               }`}
             >
-              <FastForward className="w-2 h-2 sm:w-2.5 sm:h-2.5" />
+              <FastForward className="w-2.5 h-2.5" />
               {speedLabel}
             </button>
 
@@ -790,9 +792,9 @@ export const GameHUD: React.FC<GameHUDProps> = ({
               }}
               aria-label="Jeda Permainan [P]"
               title="Jeda & Simpan Offline [P]"
-              className="h-[20px] w-[20px] sm:h-[21px] sm:w-[21px] rounded bg-[#122033] border border-slate-600/50 text-slate-100 hover:bg-[#1a2e4a] flex items-center justify-center cursor-pointer"
+              className="h-[28px] w-[28px] sm:h-[21px] sm:w-[21px] rounded bg-[#122033] border border-slate-600/50 text-slate-100 hover:bg-[#1a2e4a] flex items-center justify-center cursor-pointer"
             >
-              <Pause className="w-2.5 h-2.5" />
+              <Pause className="w-3 h-3 sm:w-2.5 sm:h-2.5" />
             </button>
 
             <button
@@ -805,13 +807,13 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                 setMobileSlidersOpen(false);
               }}
               aria-label="Menu Negara"
-              className={`sm:hidden h-[20px] w-[20px] rounded border text-[9px] font-bold flex items-center justify-center cursor-pointer ${
+              className={`sm:hidden h-[28px] w-[28px] rounded border text-[9px] font-bold flex items-center justify-center cursor-pointer ${
                 mobileMenuOpen
                   ? 'bg-amber-500 border-amber-300 text-slate-950'
                   : 'bg-[#122033] border-amber-500/45 text-amber-200'
               }`}
             >
-              <Menu className="w-2.5 h-2.5" />
+              <Menu className="w-3.5 h-3.5" />
             </button>
           </div>
         </header>
@@ -820,7 +822,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
         {mobileMenuOpen && (
           <div
             data-testid="mobile-command-menu"
-            className="sm:hidden pointer-events-auto rounded bg-[#0a121f]/95 border border-amber-500/35 shadow-xl p-1.5 space-y-1"
+            className="sm:hidden pointer-events-auto rounded bg-[#0a121f]/95 border border-amber-500/35 shadow-xl p-1.5 space-y-1 max-h-[72dvh] overflow-y-auto touch-pan-y overscroll-contain"
           >
             <div className="flex items-center justify-between gap-1.5 text-[8px] font-mono-num text-slate-300 pb-0.5 border-b border-slate-800 whitespace-nowrap">
               <span className="truncate min-w-0">
@@ -848,7 +850,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                     onSetMapOverlay(ov.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`h-[22px] rounded text-[8.5px] font-mono-num font-bold cursor-pointer ${
+                  className={`h-[30px] rounded text-[9.5px] font-mono-num font-bold cursor-pointer ${
                     snapshot.mapOverlayMode === ov.id
                       ? 'bg-amber-500 text-slate-950'
                       : 'bg-[#122033] text-slate-200 border border-slate-700/70'
@@ -2004,21 +2006,21 @@ export const GameHUD: React.FC<GameHUDProps> = ({
       {/* BUILDING PURPOSE GUIDE MODAL (19 BUILDINGS EXPLAINED CLEARLY) */}
       {buildGuideOpen && (
         <div
-          className="fixed inset-0 z-40 pointer-events-auto bg-[#050c17]/75 flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-40 pointer-events-auto bg-[#050c17]/75 flex items-center justify-center p-2 sm:p-6"
           onClick={() => setBuildGuideOpen(false)}
         >
           <div
             role="dialog"
             aria-label="Panduan Kegunaan 28 Bangunan"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-3xl max-h-[84dvh] rounded-2xl bg-[#0d192c] border border-slate-500/50 shadow-2xl flex flex-col overflow-hidden"
+            className="w-full max-w-3xl max-h-[88dvh] rounded-2xl bg-[#0d192c] border border-slate-500/50 shadow-2xl flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-700/70">
-              <div>
-                <h2 className="font-display text-xl font-bold text-white tracking-wide">
+            <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-slate-700/70">
+              <div className="min-w-0">
+                <h2 className="font-display text-base sm:text-xl font-bold text-white tracking-wide leading-tight">
                   PANDUAN 28 BANGUNAN 8-BIT &amp; BONUS WILAYAH SDA
                 </h2>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[10.5px] sm:text-[11px] text-slate-400 leading-snug">
                   Harga bangunan dibatasi wajar (maks 4,2× harga dasar) agar stabil hingga akhir permainan. Saat menjarah musuh, 75% bangunan tetap hidup; jika Ibu Kota jatuh, 75% hancur.
                 </p>
               </div>
@@ -2026,19 +2028,19 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                 type="button"
                 aria-label="Tutup panduan bangunan"
                 onClick={() => setBuildGuideOpen(false)}
-                className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex items-center gap-1.5 px-4 py-2 border-b border-slate-800 overflow-x-auto no-scrollbar">
+            <div className="flex items-center gap-1.5 px-3 sm:px-4 py-2 border-b border-slate-800 overflow-x-auto no-scrollbar touch-pan-x">
               {CATEGORY_TABS.map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setBuildCategory(tab.id)}
-                  className={`px-3 py-1.5 rounded-md text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                  className={`min-h-[34px] sm:min-h-0 px-3 py-1.5 rounded-md text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
                     buildCategory === tab.id
                       ? 'bg-sky-600 text-white'
                       : 'bg-[#12233c] text-slate-300 hover:bg-[#1a3357]'
@@ -2049,7 +2051,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
               ))}
             </div>
 
-            <div className="p-3 sm:p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="p-2.5 sm:p-4 overflow-y-auto touch-pan-y overscroll-contain grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {filteredBuildings.map((type) => {
                 const def = BUILDING_DEFS[type];
                 const cat = CATEGORY_LABELS[def.category];
@@ -2118,7 +2120,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                       </div>
 
                       <p className="text-[11.5px] text-slate-200 leading-relaxed mt-1.5">
-                        {def.purposeSummary}
+                        {getBuildingTextForEra(type, activeEraId).purposeSummary}
                       </p>
                       <p className="text-[10.5px] text-amber-300/95 font-medium mt-1">
                         Bonus SDA: {BUILDING_SYNERGY_HINTS[type]}
@@ -2155,10 +2157,10 @@ export const GameHUD: React.FC<GameHUDProps> = ({
         </div>
       )}
 
-      {/* AGE OF HISTORY 3 STYLE WORLD & NATION LEDGER MODAL */}
+      {/* WORLD & NATION LEDGER MODAL */}
       {ledgerOpen && (
         <div
-          className="fixed inset-0 z-40 pointer-events-auto bg-[#050c17]/78 flex items-center justify-center p-2.5 sm:p-5"
+          className="fixed inset-0 z-40 pointer-events-auto bg-[#050c17]/78 flex items-center justify-center p-2 sm:p-5"
           onClick={() => setLedgerOpen(false)}
         >
           <div
@@ -2166,15 +2168,15 @@ export const GameHUD: React.FC<GameHUDProps> = ({
             data-testid="world-ledger-modal"
             aria-label="Data Lengkap Negara Dunia"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl max-h-[86dvh] rounded-2xl bg-[#0d192c] border border-slate-500/50 shadow-2xl flex flex-col overflow-hidden"
+            className="w-full max-w-5xl max-h-[88dvh] rounded-2xl bg-[#0d192c] border border-slate-500/50 shadow-2xl flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-700/70">
-              <div>
-                <h2 className="font-display text-xl font-bold text-white tracking-wide flex items-center gap-2">
-                  <BarChart3 className="w-5 h-5 text-sky-400" />
-                  DATA LENGKAP NEGARA DUNIA
+            <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-slate-700/70">
+              <div className="min-w-0">
+                <h2 className="font-display text-base sm:text-xl font-bold text-white tracking-wide flex items-center gap-1.5 leading-tight">
+                  <BarChart3 className="w-4 h-4 sm:w-5 sm:h-5 text-sky-400 shrink-0" />
+                  <span className="truncate">DATA LENGKAP NEGARA DUNIA</span>
                 </h2>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[10.5px] sm:text-[11px] text-slate-400 leading-snug">
                   {snapshot.ledger.length} negara aktif · Peringkat kekuatanmu:{' '}
                   <span className="text-amber-300 font-bold">
                     {playerLedgerRank ? `#${playerLedgerRank}` : '—'}
@@ -2192,15 +2194,15 @@ export const GameHUD: React.FC<GameHUDProps> = ({
               </button>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-2.5 border-b border-slate-800">
-              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 sm:px-4 py-2 border-b border-slate-800">
+              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar touch-pan-x">
                 {LEDGER_SORT_TABS.map((tab) => (
                   <button
                     key={tab.id}
                     type="button"
                     data-testid={`ledger-sort-${tab.id}`}
                     onClick={() => setLedgerSort(tab.id)}
-                    className={`px-2.5 py-1.5 rounded-md text-[11px] font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                    className={`min-h-[34px] sm:min-h-0 px-2.5 py-1.5 rounded-md text-[11px] font-bold whitespace-nowrap cursor-pointer transition-colors ${
                       ledgerSort === tab.id
                         ? 'bg-sky-600 text-white'
                         : 'bg-[#12233c] text-slate-300 hover:bg-[#1a3357]'
@@ -2218,12 +2220,12 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                   onChange={(e) => setLedgerSearch(e.target.value)}
                   placeholder="Cari negara / ibu kota..."
                   aria-label="Cari negara di ledger"
-                  className="w-full h-8 pl-8 pr-2.5 rounded-lg bg-[#081526] border border-slate-600/60 text-xs text-white focus:outline-none focus:border-sky-400"
+                  className="w-full h-9 sm:h-8 pl-8 pr-2.5 rounded-lg bg-[#081526] border border-slate-600/60 text-xs text-white focus:outline-none focus:border-sky-400"
                 />
               </div>
             </div>
 
-            <div className="overflow-auto flex-1">
+            <div className="overflow-auto flex-1 touch-pan-x touch-pan-y overscroll-contain">
               <table className="w-full text-left border-collapse text-[11px]">
                 <thead className="sticky top-0 bg-[#091527] border-b border-slate-700/80 text-[10px] uppercase text-slate-400 z-10">
                   <tr>
@@ -2401,7 +2403,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
               </button>
             </div>
 
-            <div className="p-3 sm:p-4 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="p-2.5 sm:p-4 overflow-y-auto touch-pan-y overscroll-contain grid grid-cols-1 md:grid-cols-2 gap-3">
               {(
                 [
                   { id: 'ekonomi', accent: 'text-emerald-300 border-emerald-500/40' },
@@ -2462,7 +2464,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                                   data-testid={`unlock-tech-${tech.id}`}
                                   disabled={!prereqMet || !canAfford}
                                   onClick={() => onUnlockTech(tech.id)}
-                                  className="px-2.5 py-1 rounded bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-[10.5px] font-mono-num font-bold cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
+                                  className="min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-[10.5px] font-mono-num font-bold cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
                                 >
                                   {prereqMet ? `Riset (${tech.costRp} RP)` : 'Kunci T' + (tech.tier - 1)}
                                 </button>
@@ -2491,15 +2493,15 @@ export const GameHUD: React.FC<GameHUDProps> = ({
             data-testid="decree-modal"
             aria-label="Dekrit Nasional"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-2xl bg-[#0d192c] border border-amber-400/50 shadow-2xl flex flex-col overflow-hidden"
+            className="w-full max-w-2xl max-h-[88dvh] rounded-2xl bg-[#0d192c] border border-amber-400/50 shadow-2xl flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-700/70">
-              <div>
-                <h2 className="font-display text-xl font-bold text-white tracking-wide flex items-center gap-2">
-                  <ScrollText className="w-5 h-5 text-amber-400" />
-                  DEKRIT NASIONAL SEMENTARA
+            <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-slate-700/70">
+              <div className="min-w-0">
+                <h2 className="font-display text-base sm:text-xl font-bold text-white tracking-wide flex items-center gap-1.5 leading-tight">
+                  <ScrollText className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400 shrink-0" />
+                  <span className="truncate">DEKRIT NASIONAL SEMENTARA</span>
                 </h2>
-                <p className="text-[11px] text-slate-300">
+                <p className="text-[10.5px] sm:text-[11px] text-slate-300 leading-snug">
                   Kas Negara:{' '}
                   <span className="font-mono-num font-bold text-amber-300">
                     {formatCompactNumber(player.gold)} Emas
@@ -2517,7 +2519,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
               </button>
             </div>
 
-            <div className="p-2.5 sm:p-3.5 max-h-[72dvh] overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div className="p-2.5 sm:p-3.5 flex-1 overflow-y-auto touch-pan-y overscroll-contain grid grid-cols-1 sm:grid-cols-2 gap-2">
               {ALL_DECREE_IDS.map((dId) => {
                 const def = DECREE_DEFS[dId];
                 const ext = EXTENDED_DECREE_DEFS[dId];
@@ -2664,7 +2666,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
               </button>
             </div>
 
-            <div className="p-3 sm:p-4 overflow-y-auto space-y-3">
+            <div className="p-2.5 sm:p-4 overflow-y-auto touch-pan-y overscroll-contain space-y-3">
               {snapshot.activeWars.length === 0 ? (
                 <div className="rounded-xl bg-[#091527] border border-slate-700/75 p-6 text-center text-sm text-slate-300">
                   Tidak ada perang aktif saat ini. Serang negara lawan di peta untuk memulai kampanye militer!
@@ -2813,58 +2815,58 @@ export const GameHUD: React.FC<GameHUDProps> = ({
         </div>
       )}
 
-      {/* MOBILE BOTTOM-CORNER RECENTER & ZOOM BUTTONS (Ultra-Slim) */}
+      {/* MOBILE BOTTOM-CORNER RECENTER & ZOOM BUTTONS */}
       <div
-        className={`sm:hidden fixed right-1 pointer-events-auto flex flex-col gap-0.5 transition-all ${
+        className={`sm:hidden fixed right-1.5 pointer-events-auto flex flex-col gap-1 transition-all ${
           mobileSlidersOpen || mobileBuildOpen || mobileMenuOpen || mobileBoardOpen
             ? 'hidden'
             : activeTool.kind === 'pick_puppet'
-              ? 'bottom-[138px]'
-              : 'bottom-[44px]'
+              ? 'bottom-[146px]'
+              : 'bottom-[48px]'
         }`}
       >
         <button
           type="button"
           onClick={onResetCamera}
           aria-label="Pusatkan Kamera"
-          className="w-7 h-7 rounded bg-[#0d192c]/74 border border-slate-500/35 text-cyan-300 flex items-center justify-center shadow cursor-pointer"
+          className="w-8 h-8 rounded bg-[#0d192c]/82 border border-slate-500/45 text-cyan-300 flex items-center justify-center shadow cursor-pointer"
         >
-          <RotateCcw className="w-3 h-3" />
+          <RotateCcw className="w-3.5 h-3.5" />
         </button>
         <button
           type="button"
           onClick={() => onZoomStep(1.32)}
           aria-label="Perbesar Peta"
-          className="w-7 h-7 rounded bg-[#0d192c]/74 border border-slate-500/35 text-slate-100 flex items-center justify-center shadow cursor-pointer"
+          className="w-8 h-8 rounded bg-[#0d192c]/82 border border-slate-500/45 text-slate-100 flex items-center justify-center shadow cursor-pointer"
         >
-          <ZoomIn className="w-3 h-3" />
+          <ZoomIn className="w-3.5 h-3.5" />
         </button>
         <button
           type="button"
           onClick={() => onZoomStep(0.76)}
           aria-label="Perkecil Peta"
-          className="w-7 h-7 rounded bg-[#0d192c]/74 border border-slate-500/35 text-slate-100 flex items-center justify-center shadow cursor-pointer"
+          className="w-8 h-8 rounded bg-[#0d192c]/82 border border-slate-500/45 text-slate-100 flex items-center justify-center shadow cursor-pointer"
         >
-          <ZoomOut className="w-3 h-3" />
+          <ZoomOut className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      {/* MOBILE COLLAPSIBLE CONSTRUCTION SHEET (Ultra-Compact) */}
+      {/* MOBILE COLLAPSIBLE CONSTRUCTION SHEET */}
       {mobileBuildOpen && (
         <section
           aria-label="Menu Konstruksi Mobile"
-          className="sm:hidden fixed inset-x-1 bottom-[34px] z-30 pointer-events-auto rounded bg-[#0a121f]/95 border border-slate-500/40 shadow-xl max-h-[36dvh] flex flex-col overflow-hidden"
+          className="sm:hidden fixed inset-x-1 bottom-[42px] z-30 pointer-events-auto rounded-lg bg-[#0a121f]/96 border border-slate-500/45 shadow-xl max-h-[46dvh] flex flex-col overflow-hidden"
         >
-          <div className="flex items-center justify-between px-2 py-1 border-b border-slate-700/70">
-            <span className="text-[9.5px] font-bold text-white flex items-center gap-1">
-              <Hammer className="w-2.5 h-2.5 text-sky-400" />
+          <div className="flex items-center justify-between px-2 py-1.5 border-b border-slate-700/70">
+            <span className="text-[10.5px] font-bold text-white flex items-center gap-1">
+              <Hammer className="w-3 h-3 text-sky-400" />
               Konstruksi &amp; Senjata
             </span>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={onToggleBuildingView}
-                className="px-1.5 py-0.5 rounded bg-[#142742] border border-slate-600/60 text-[8px] font-semibold text-sky-300 cursor-pointer"
+                className="min-h-[30px] px-2 py-0.5 rounded bg-[#142742] border border-slate-600/60 text-[9.5px] font-semibold text-sky-300 cursor-pointer"
               >
                 Peta: {buildingViewLabel}
               </button>
@@ -2872,20 +2874,20 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                 type="button"
                 aria-label="Tutup menu bangun"
                 onClick={() => setMobileBuildOpen(false)}
-                className="p-0.5 rounded bg-slate-800 text-slate-300 cursor-pointer"
+                className="w-8 h-8 rounded bg-slate-800 text-slate-200 flex items-center justify-center cursor-pointer"
               >
-                <X className="w-3 h-3" />
+                <X className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
 
-          <div className="flex items-center gap-0.5 px-1.5 py-1 border-b border-slate-800 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-1 px-2 py-1.5 border-b border-slate-800 overflow-x-auto no-scrollbar touch-pan-x">
             {CATEGORY_TABS.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setBuildCategory(tab.id)}
-                className={`px-1.5 py-0.5 rounded text-[8.5px] font-bold whitespace-nowrap cursor-pointer ${
+                className={`min-h-[30px] px-2.5 py-1 rounded text-[10px] font-bold whitespace-nowrap cursor-pointer ${
                   buildCategory === tab.id
                     ? 'bg-sky-600 text-white'
                     : 'bg-[#12233c] text-slate-300'
@@ -2896,7 +2898,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
             ))}
           </div>
 
-          <div className="p-1.5 overflow-y-auto space-y-1">
+          <div className="p-2 overflow-y-auto touch-pan-y overscroll-contain space-y-1.5">
             {snapshot.siloCount > 0 && (
               <div className="grid grid-cols-3 gap-1 pb-1 border-b border-slate-800">
                 {NUKE_ORDER.map((nType) => {
@@ -2979,8 +2981,8 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                         {isLockedByEra ? 'Kunci' : `${formatCompactNumber(cost)} · -${formatCompactNumber(def.upkeepPerSec)}/d`}
                       </span>
                     </div>
-                    <p className="text-[8px] text-slate-300 leading-tight mt-0.5">
-                      {isLockedByEra ? eraElig.reason : def.purposeSummary}
+                    <p className="text-[9px] text-slate-300 leading-tight mt-0.5">
+                      {isLockedByEra ? eraElig.reason : getBuildingTextForEra(type, activeEraId).purposeSummary}
                     </p>
                   </div>
                 </button>
@@ -3149,7 +3151,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
               </>
             )}
           </div>
-          {/* Ultra-Slim Mobile Bottom Strip (4 crisp controls, >93% map open!) */}
+          {/* Mobile Bottom Strip (4 finger-friendly controls, map stays spacious!) */}
           <div className="sm:hidden flex items-center justify-between gap-1">
             <button
               type="button"
@@ -3160,24 +3162,24 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                 setMobileBoardOpen(false);
                 setMobileMenuOpen(false);
               }}
-              className={`h-[22px] flex-1 px-1.5 rounded border text-[8.5px] font-mono-num font-bold flex items-center justify-center gap-0.5 cursor-pointer ${
+              className={`min-h-[34px] flex-1 px-2 rounded border text-[10px] font-mono-num font-bold flex items-center justify-center gap-1 cursor-pointer ${
                 mobileSlidersOpen
                   ? 'bg-rose-600 border-rose-300 text-white'
-                  : 'bg-[#142742]/90 border-slate-600/45 text-rose-200'
+                  : 'bg-[#142742]/92 border-slate-600/50 text-rose-200'
               }`}
             >
-              <Sword className="w-2 h-2 shrink-0" />
+              <Sword className="w-3 h-3 shrink-0" />
               <span>{attackPct}%</span>
-              {mobileSlidersOpen ? <ChevronDown className="w-2 h-2" /> : <ChevronUp className="w-2 h-2" />}
+              {mobileSlidersOpen ? <ChevronDown className="w-3 h-3" /> : <ChevronUp className="w-3 h-3" />}
             </button>
             <button
               type="button"
               onClick={onToggleAutoCommand}
               aria-label="Mode Komando Otomatis"
-              className={`h-[22px] px-2 rounded border text-[8.5px] font-bold flex items-center justify-center cursor-pointer shrink-0 ${
+              className={`min-h-[34px] px-2.5 rounded border text-[10px] font-bold flex items-center justify-center cursor-pointer shrink-0 ${
                 snapshot.autoCommand
                   ? 'bg-emerald-600 border-emerald-300 text-white'
-                  : 'bg-[#142742]/90 border-slate-600/45 text-slate-300'
+                  : 'bg-[#142742]/92 border-slate-600/50 text-slate-300'
               }`}
             >
               Auto
@@ -3191,13 +3193,13 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                 setMobileBoardOpen(false);
                 setMobileMenuOpen(false);
               }}
-              className={`h-[22px] px-2 rounded border text-[8.5px] font-bold flex items-center justify-center gap-0.5 cursor-pointer shrink-0 ${
+              className={`min-h-[34px] px-2.5 rounded border text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer shrink-0 ${
                 mobileBuildOpen || activeTool.kind !== 'none'
                   ? 'bg-sky-600 border-sky-300 text-white'
-                  : 'bg-[#142742]/90 border-slate-600/45 text-sky-300'
+                  : 'bg-[#142742]/92 border-slate-600/50 text-sky-300'
               }`}
             >
-              <Hammer className="w-2 h-2" />
+              <Hammer className="w-3 h-3" />
               {activeTool.kind === 'build' ? BUILDING_DEFS[activeTool.building].shortName : 'Bangun'}
             </button>
             <button
@@ -3209,17 +3211,17 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                 setMobileMenuOpen(false);
               }}
               aria-label="Atur Unit & Rasio Pasukan"
-              className={`h-[22px] px-1.5 rounded border text-[8.5px] font-semibold flex items-center justify-center gap-0.5 cursor-pointer shrink-0 ${
+              className={`min-h-[34px] px-2 rounded border text-[10px] font-semibold flex items-center justify-center gap-0.5 cursor-pointer shrink-0 ${
                 mobileSlidersOpen
                   ? 'bg-amber-600 border-amber-300 text-white'
-                  : 'bg-[#142742]/90 border-slate-600/45 text-slate-200'
+                  : 'bg-[#142742]/92 border-slate-600/50 text-slate-200'
               }`}
             >
               {getUnitModeLabelForEra(snapshot.unitMode, snapshot.historicalEraId ?? 'medieval').shortName}
             </button>
           </div>
 
-          <div className={`${mobileSlidersOpen ? 'grid mt-1 max-h-[36dvh] overflow-y-auto' : 'hidden'} ${desktopStrategyOpen ? 'sm:grid' : 'sm:hidden'} grid-cols-1 gap-0.5`}>
+          <div className={`${mobileSlidersOpen ? 'grid mt-1 max-h-[44dvh] overflow-y-auto touch-pan-y overscroll-contain' : 'hidden'} ${desktopStrategyOpen ? 'sm:grid' : 'sm:hidden'} grid-cols-1 gap-0.5`}>
             <div>
               <div className="flex items-center justify-between text-[8.5px] mb-0">
                 <label htmlFor="attack-ratio-slider" className="font-semibold text-slate-200">
@@ -3320,7 +3322,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                       key={doc}
                       type="button"
                       data-testid={`doctrine-${doc}`}
-                      title={`${def.name}: ${def.desc}`}
+                      title={`${def.name}: ${getDoctrineDescForEra(doc, snapshot.historicalEraId ?? 'medieval')}`}
                       onClick={() => onSelectDoctrine(doc)}
                       className={`py-0.5 px-0.5 rounded text-[7px] font-bold flex items-center justify-center cursor-pointer transition-colors whitespace-nowrap truncate ${
                         active
@@ -3478,7 +3480,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                       </span>
                     </div>
                     <p className="text-[9.5px] text-slate-300 leading-tight line-clamp-1">
-                      {BUILDING_DEFS[inspectedBuilding].purposeSummary}
+                      {getBuildingTextForEra(inspectedBuilding, snapshot.historicalEraId ?? 'medieval').purposeSummary}
                     </p>
                   </div>
                   <div className="text-right font-mono-num text-[9.5px] shrink-0">
@@ -3525,7 +3527,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                       title={
                         isLockedByEra
                           ? `${def.name}: ${eraElig.reason}`
-                          : `${def.name} [${def.hotkey}] — ${def.purposeSummary}`
+                          : `${def.name} [${def.hotkey}] — ${getBuildingTextForEra(type, activeEraId).purposeSummary}`
                       }
                       className={`flex flex-col items-center px-0.5 py-0.5 rounded border text-center cursor-pointer disabled:cursor-not-allowed transition-colors min-w-[34px] ${
                         isSelected

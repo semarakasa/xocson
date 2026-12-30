@@ -121,15 +121,17 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-30 overflow-y-auto touch-pan-y bg-[#081526]/78 p-3 sm:p-5">
+    <div className="fixed inset-0 z-30 overflow-y-auto touch-pan-y overscroll-contain bg-[#081526]/78 p-2.5 sm:p-5">
       <div className="min-h-full flex flex-col items-center justify-between gap-2.5">
-        <div className="w-full flex items-center justify-between gap-2 min-h-[28px]">
+        <div className="w-full flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 min-h-[34px]">
           <div
             data-testid="offline-mode-badge"
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0d192c]/90 border border-emerald-500/40 text-[11px] font-semibold"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 sm:py-1 rounded-lg bg-[#0d192c]/90 border border-emerald-500/40 text-[10.5px] sm:text-[11px] font-semibold"
           >
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-            <span className="text-emerald-200">Mode Offline · Tanpa Internet · Langsung Main</span>
+            <span className="text-emerald-200 whitespace-nowrap">
+              Mode Offline<span className="hidden sm:inline"> · Tanpa Internet · Langsung Main</span>
+            </span>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
@@ -137,7 +139,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               type="button"
               data-testid="lobby-how-to-play"
               onClick={() => setGuideOpen(true)}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0d192c]/95 border border-sky-500/45 text-[11px] font-semibold text-sky-200 hover:bg-[#172c4b] transition-colors whitespace-nowrap cursor-pointer"
+              className="min-h-[34px] sm:min-h-0 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0d192c]/95 border border-sky-500/45 text-[11px] font-semibold text-sky-200 hover:bg-[#172c4b] transition-colors whitespace-nowrap cursor-pointer"
             >
               <BookOpen className="w-3.5 h-3.5 text-sky-400" />
               <span>Cara Main</span>
@@ -146,7 +148,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               type="button"
               data-testid="lobby-about-btn"
               onClick={() => setAboutOpen(true)}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0d192c]/95 border border-emerald-500/45 text-[11px] font-semibold text-emerald-200 hover:bg-[#172c4b] transition-colors whitespace-nowrap cursor-pointer"
+              className="min-h-[34px] sm:min-h-0 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0d192c]/95 border border-emerald-500/45 text-[11px] font-semibold text-emerald-200 hover:bg-[#172c4b] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Info className="w-3.5 h-3.5 text-emerald-400" />
               <span className="hidden sm:inline">Tentang &amp; Kredit</span>
@@ -156,7 +158,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               <button
                 type="button"
                 onClick={onInstall}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0d192c] border border-slate-500/50 text-[11px] font-medium text-slate-200 hover:bg-[#172c4b] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="min-h-[34px] sm:min-h-0 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0d192c] border border-slate-500/50 text-[11px] font-medium text-slate-200 hover:bg-[#172c4b] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 text-sky-400" />
                 <span className="hidden sm:inline">Pasang Aplikasi Offline</span>
