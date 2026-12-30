@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix FrontWars Offline",
+  "description": "Game strategi penaklukan wilayah real-time offline bergaya FrontWars melawan bot AI taktis dengan ekonomi, armada laut, diplomasi, dan senjata nuklir.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
